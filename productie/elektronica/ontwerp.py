@@ -67,28 +67,28 @@ HOOFD = [
     C("C9", "1u", "VBAT", "GND", 63.4, 22), C("C10", "10u", "3V3", "GND", 62, 20),
     # --- kopspanning: step-up, buffer, schakelaar
     ("U7", "MT3608", SOT236, "C84817", pins("1:SW:SW 2:GND:GND 3:FB:VH_FB 4:EN:PWR_EN 5:IN:VBAT 6:NC:-"), (55.9, 15.3, 0)),
-    ("L1", "10uH 3A", "Inductor_SMD:L_Changjiang_FNR5040S", "", pins("1:1:VBAT 2:2:SW"), (50.95, 15.3, 0)),
+    ("L1", "10uH 3A", "Inductor_SMD:L_Changjiang_FNR5040S", "C167967", pins("1:1:VBAT 2:2:SW"), (50.95, 15.3, 0)),
     ("D3", "SS34", "Diode_SMD:D_SMA", "C8678", pins("1:K:VH_RAW 2:A:SW"), (61.6, 14.2, 180)),
     C("C11", "22u", "VBAT", "GND", 57, 17.8), C("C12", "22u", "VH_RAW", "GND", 67, 13),
     R("R16", "100k", "VH_RAW", "VH_FB", 60, 16.5), R("R17", "9k1", "VH_FB", "GND", 60, 18), R("R18", "82k", "VH_FB", "TRIM_F", 63, 17), R("R19", "10k", "TRIM_F", "VH_TRIM", 65.5, 17), C("C13", "100n", "TRIM_F", "GND", 65.5, 18.5),
     R("R20", "100k", "PWR_EN", "GND", 56, 18.5),
-    ("C14", "220u 10V", "Capacitor_SMD:CP_Elec_6.3x5.4", "", pins("1:+:VH_RAW 2:-:GND"), (65.4, 7.55, 90)),
-    ("C15", "220u 10V", "Capacitor_SMD:CP_Elec_6.3x5.4", "", pins("1:+:VH_RAW 2:-:GND"), (58.2, 7.55, 90)),
+    ("C14", "220u 10V", "Capacitor_SMD:CP_Elec_6.3x5.4", "C970694", pins("1:+:VH_RAW 2:-:GND"), (65.4, 7.55, 90)),
+    ("C15", "220u 10V", "Capacitor_SMD:CP_Elec_6.3x5.4", "C970694", pins("1:+:VH_RAW 2:-:GND"), (58.2, 7.55, 90)),
     ("Q1", "AO3401A", SOT23, "C15127", pins("1:G:VH_G 2:S:VH_RAW 3:D:VH"), (50.4, 5.0, 180)),
     ("Q2", "2N7002", SOT23, "C8545", pins("1:G:VH_ON 2:S:GND 3:D:VH_G"), (50.4, 9.4, 0)),
     R("R21", "100k", "VH_RAW", "VH_G", 48, 3.6), R("R22", "100k", "VH_ON", "GND", 44.4, 11), C("C16", "100n", "VH", "GND", 44, 13.4),
     # --- printkop
-    ("J3", "FFC 16p 0,5 mm", "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal", "", FFC, (40.6, 19.4, -90)),
+    ("J3", "FFC 16p 0,5 mm", "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal", "C596731", FFC, (40.6, 19.4, -90)),
     *[R(f"R{23 + i}", "100", a, b, 49.6 + 3 * (i // 3), 17.8) for i, (a, b) in enumerate((("M_CLK", "H_CLK"), ("M_DI", "H_DI"), ("M_LAT", "H_LAT"), ("M_STB1", "H_STB1"), ("M_STB2", "H_STB2"), ("M_STB3", "H_STB3")))],
     R("R29", "10k", "AUX", "HEAD_TH", 85, 24), C("C17", "100n", "HEAD_TH", "GND", 85, 26), C("C18", "100n", "3V3", "GND", 45, 14.6),
     # --- motor
     ("U8", "DRV8833PWPR", "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias", "C50506",
      pins("1:~{SLEEP}:PWR_EN 2:AOUT1:MOT_A 3:AISEN:GND 4:AOUT2:MOT_B 5:BOUT2:MOT_B 6:BISEN:GND 7:BOUT1:MOT_A 8:~{FAULT}:- 9:BIN1:MOT_IN1 10:BIN2:MOT_IN2 11:VCP:MOT_VCP 12:VM:VBAT 13:GND:GND 14:VINT:MOT_VI 15:AIN2:MOT_IN2 16:AIN1:MOT_IN1 17:GND:GND"), (52.0, 20.95, 0)),
     C("C19", "10u", "VBAT", "GND", 57.8, 21.5), C("C20", "10n", "MOT_VCP", "VBAT", 57.8, 19.5), C("C21", "2u2", "MOT_VI", "GND", 57.4, 23.6),
-    ("J4", "motor + encoder", "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical", "", pins("1:M1:MOT_A 2:VCC:AUX 3:A:ENC_A 4:B:ENC_B 5:GND:GND 6:M2:MOT_B MP:MP:GND"), (38.6, 7.45, -90)),
+    ("J4", "motor + encoder", "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical", "C160392", pins("1:M1:MOT_A 2:VCC:AUX 3:A:ENC_A 4:B:ENC_B 5:GND:GND 6:M2:MOT_B MP:MP:GND"), (38.6, 7.45, -90)),
     R("R30", "10k", "AUX", "ENC_A", 43, 8), R("R31", "10k", "AUX", "ENC_B", 43, 10),
     # --- sensorprint
-    ("J5", "sensorprint", "Connector_JST:JST_SH_BM05B-SRSS-TB_1x05-1MP_P1.00mm_Vertical", "", pins("1:3V3:3V3 2:LED-:SENS_K 3:LABEL:LABEL_SNS 4:KLEM:NIP_SNS 5:GND:GND MP:MP:GND"), (38.6, 30.95, -90)),
+    ("J5", "sensorprint", "Connector_JST:JST_SH_BM05B-SRSS-TB_1x05-1MP_P1.00mm_Vertical", "C160391", pins("1:3V3:3V3 2:LED-:SENS_K 3:LABEL:LABEL_SNS 4:KLEM:NIP_SNS 5:GND:GND MP:MP:GND"), (38.6, 30.95, -90)),
     ("Q3", "2N7002", SOT23, "C8545", pins("1:G:SENS_LED 2:S:GND 3:D:SENS_K"), (68, 21, None)), R("R32", "100k", "SENS_LED", "GND", 73, 24),
     # --- display
     ("J6", "OLED 0,91 inch I2C", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", "", pins("1:GND:GND 2:VCC:3V3 3:SCL:SCL 4:SDA:SDA"), (46.0, 21.3, 0)),
@@ -98,8 +98,8 @@ HOOFD = [
 ]
 
 SENSOR = [
-    ("U1", "QRE1113GR", "OptoDevice:OnSemi_CASE100CY", "", pins("1:A:LA1 2:K:SENS_K 3:C:LABEL_SNS 4:E:GND"), (11.4, 30.2, 90)),
-    ("U2", "QRE1113GR", "OptoDevice:OnSemi_CASE100CY", "", pins("1:A:LA2 2:K:SENS_K 3:C:NIP_SNS 4:E:GND"), (11.4, 30.2, "B90")),
+    ("U1", "QRE1113GR", "OptoDevice:OnSemi_CASE100CY", "C232862", pins("1:A:LA1 2:K:SENS_K 3:C:LABEL_SNS 4:E:GND"), (11.4, 30.2, 90)),
+    ("U2", "QRE1113GR", "OptoDevice:OnSemi_CASE100CY", "C232862", pins("1:A:LA2 2:K:SENS_K 3:C:NIP_SNS 4:E:GND"), (11.4, 30.2, "B90")),
     ("R1", "150", R06, "C22808", pins("1:1:3V3 2:2:LA1"), (9.93, 32.75, 0)), ("R2", "150", R06, "C22808", pins("1:1:3V3 2:2:LA2"), (9.93, 34.25, 0)),
     ("R3", "10k", R06, "C25804", pins("1:1:3V3 2:2:LABEL_SNS"), (12.92, 32.75, 180)), ("R4", "10k", R06, "C25804", pins("1:1:3V3 2:2:NIP_SNS"), (12.92, 34.25, 180)),
     *[(f"P{i + 1}", n, "TestPoint:TestPoint_THTPad_D1.0mm_Drill0.5mm", "", {"1": ("1", n)}, (6.6 if i < 3 else 16.2, 29.1 + 1.6 * (i % 3), 0)) for i, n in enumerate(("3V3", "SENS_K", "LABEL_SNS", "NIP_SNS", "GND"))],
@@ -107,8 +107,8 @@ SENSOR = [
 
 DON = 24
 ADAPTER = [
-    ("J1", "FFC 16p naar hoofdprint", "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal", "", {**{p: (n, None if n == "MP" else f"{n}" if n not in ("VH", "GND") else n) for p, (n, _) in FFC.items()}, "MP": ("MP", "GND")}, (14.5, 6.2, 180)),
-    ("J2", "FFC 24p 0,5 mm (donorkop)", "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal", "", {**{str(i): (str(i), f"K{i}") for i in range(1, DON + 1)}, "MP": ("MP", None)}, (44.0, 6.2, 180)),
+    ("J1", "FFC 16p naar hoofdprint", "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal", "C596731", {**{p: (n, None if n == "MP" else f"{n}" if n not in ("VH", "GND") else n) for p, (n, _) in FFC.items()}, "MP": ("MP", "GND")}, (14.5, 6.2, 180)),
+    ("J2", "FFC 24p 0,5 mm (donorkop)", "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal", "C202112", {**{str(i): (str(i), f"K{i}") for i in range(1, DON + 1)}, "MP": ("MP", None)}, (44.0, 6.2, 180)),
     ("J3", "signalen", "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical", "", {str(i + 1): (n, n) for i, n in enumerate(("VH", "VDD", "CLK", "DI", "LAT", "STB1", "STB2", "STB3", "TH", "GND"))}, (20.0, 20.0, 90)),
-    ("J4", "kopaansluitingen", "Connector_PinHeader_2.54mm:PinHeader_1x24_P2.54mm_Vertical", "", {str(i): (str(i), f"K{i}") for i in range(1, DON + 1)}, (2.9, 27.0, 90)),
+    ("J4", "kopaansluitingen", "Connector_PinHeader_2.54mm:PinHeader_1x24_P2.54mm_Vertical", "C160392", {str(i): (str(i), f"K{i}") for i in range(1, DON + 1)}, (2.9, 27.0, 90)),
 ]

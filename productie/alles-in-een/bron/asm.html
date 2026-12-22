@@ -1,0 +1,39 @@
+<html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:16mm 15mm}body{font:10.5pt/1.45 "DejaVu Sans",Arial,sans-serif;color:#1c1f22;margin:0}h1{font-size:21pt;margin:0 0 4pt;line-height:1.15}h2{font-size:13.5pt;margin:16pt 0 5pt;border-bottom:2px solid #f2c200;padding-bottom:3pt;break-after:avoid}
+ol{margin:4pt 0;padding-left:18pt}li{margin:3.5pt 0;break-inside:avoid}img{width:100%;display:block;border:1px solid #d0d3cd}figure{margin:8pt 0;break-inside:avoid}figcaption{font-size:9pt;color:#5a5f64;margin-top:3pt}.w{background:#fff3c4;padding:7pt 9pt;margin:8pt 0;break-inside:avoid}.p{break-before:page}table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border-bottom:1px solid #d0d3cd;padding:3pt 5pt;text-align:left;vertical-align:top}th{background:#f2f3ef}
+</style></head><body>
+<h1>Assembly instructions</h1><p>Handheld cable label printer, revision A. Part numbers 01 to 24 are the file names of the 3D printed parts. Front = side with the yellow nose cap (03). Entry side = side where the label goes in. Exit side = side with the USB-C opening.</p>
+<figure><img src="a-out.jpg"><figcaption>Finished unit with a label inserted at the entry side.</figcaption></figure>
+<div class="w"><b>Before you start.</b> Ream all printed shaft holes with a 2.0 mm or 3.0 mm drill. Do not start series work: this is a first prototype. If a part does not fit, stop and send us a photo.</div>
+<h2>Overview</h2><figure><img src="a-explode.jpg" style="width:86%;margin:auto"><figcaption>Exploded view.</figcaption></figure>
+<h2 class="p">A. Drive unit</h2><figure><img src="a-drive.jpg" style="width:80%;margin:auto"><figcaption>Drive unit seen from the rear. Plate 05 and the motor are moved back for clarity.</figcaption></figure>
+<ol><li>Press the 3.0 x 20.8 mm pivot pin from the front into part 04, 0.1 mm below the rear face.</li>
+<li>Glue the silicone tube (12 mm long) on the 3.0 x 23.6 mm shaft, starting 1.5 mm from the front end. Put the shaft through clamp frame 06.</li>
+<li>Slide frame 06 onto the pivot pin. The roller shaft goes through the curved slot in part 04. Press gear 21 on the rear end of the roller shaft.</li>
+<li>Put take-up shaft 08 from the rear through part 04. Add one felt ring, gear 24 and the wave washer. This is the slip clutch: the gear must slip on the shaft when the shaft is held.</li>
+<li>Press the two 2.0 mm shafts into part 04 and add gears 22 and 23. Gear 23 is the thinner one and sits towards the rear.</li>
+<li>Fix the motor to plate 05 with 2 screws M1.6 x 4. Press gear 20 on the motor shaft.</li>
+<li>Join plate 05 and part 04 with 3 screws M2 x 10. Turn the roller gear by hand: everything must run smoothly.</li>
+<li>Glue the print head under the arm of part 04 with thermally conductive adhesive. The dot line must be exactly above the centre of the roller. Fold the flat cable upwards and lead it through the notch at the top of parts 04 and 05.</li></ol>
+<h2>B. Bottom shell</h2><figure><img src="a-lower.jpg" style="width:78%;margin:auto"><figcaption>Bottom shell with drive unit, label channel, motor and battery bay.</figcaption></figure>
+<ol><li>Put clamp button 07 from the inside into bottom shell 01. Place the two springs in their pockets.</li>
+<li>Solder the red wire to the flat battery contact (+) and the black wire to the spring contact (&minus;). Push the contacts into their slots and lead the wires to the front. Mark + and &minus; clearly in the battery bay.</li>
+<li>Lower the drive unit into the shell. Fix it from below with 2 screws M2 x 6.</li>
+<li>Solder the 5-pin cable to the sensor board: P1 = 3V3 (pin 1), P2 = SENS_K (pin 2), P3 = LABEL (pin 3), P4 = NIP (pin 4), P5 = GND (pin 5). Screw the board under the exit side of label channel 16 with 2 screws M1.6 x 3.</li>
+<li>Slide part 16 in from the front, lifted by about 1.3 mm, then let it drop. Fix it from below with 1 screw M2 x 5.</li>
+<li>Test: press button 07. The roller must move down 1.3 mm and spring back. A 0.6 mm thick strip must slide through the channel.</li></ol>
+<h2 class="p">C. Main board and top shell</h2><figure><img src="board-3d.jpg" style="width:80%;margin:auto"><figcaption>Main board. Left: J5 (sensor), J3 (print head), J4 (motor). Battery wires go to J2.</figcaption></figure>
+<table><tr><th>Motor connector J4</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>Signal</td><td>Motor +</td><td>Encoder supply 3.3 V</td><td>Encoder A</td><td>Encoder B</td><td>GND</td><td>Motor &minus;</td></tr></table>
+<ol><li>Solder the display on pin header J6. The glass must be 9 mm above the board surface.</li>
+<li>Solder the battery wires to J2: square pad = +, round pad = &minus;. <b>There is no reverse polarity protection.</b></li>
+<li>Connect motor, sensor board and print head. Lay the board on the ledges of shell 01.</li>
+<li>Put button cap 15 into top shell 02. Check that the display sits behind the window, then close the shell: 2 screws M2 x 6 from the top, 1 screw M2 x 20 from below at the tail.</li>
+<li>Glue 3 magnets in part 16 and 3 in nose cap 03. Check the polarity first.</li>
+<li>Battery door 14: hook in at the tail, 1 screw M2 x 5. Do not insert a cell.</li></ol>
+<h2>D. Ribbon cassette</h2><figure><img src="a-section.jpg" style="width:62%;margin:auto"><figcaption>Section through the nose, seen from the front. Right spool: supply (09). Left spool: take-up (10). Yellow: label.</figcaption></figure>
+<ol><li>Wind 8 m of ribbon on spool 09. The ink side must face the label.</li>
+<li>Put spools 09 and 10 in cassette 11. Lead the ribbon under both guide pins and tape it to spool 10.</li>
+<li>Stick one felt ring to the inside of lid 12 as a brake. Fix lids 12 and 13 with 4 screws M1.6 x 5.</li>
+<li>Hold the clamp button, slide the cassette in from the front, put on nose cap 03.</li></ol>
+<h2>E. Test before shipping</h2><ol><li>Lab supply 3.7 V, limit 0.5 A, on the battery contacts: 3.3 V on test pad TP4 (TP5 = GND). If there is no output, connect USB-C once: the battery protection IC can need this to wake up.</li><li>USB-C connected: the red charge LED reacts, the board appears as a USB device on a PC.</li><li>All gears turn freely, the clamp button springs back, the cassette slides in and out.</li><li>Send photos of the open unit before closing the shell.</li></ol>
+</body></html>

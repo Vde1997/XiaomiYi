@@ -1,5 +1,5 @@
 ** Drc report for uit/hoofdprint-leeg.kicad_pcb **
-** Created on 2026-12-22 10:22:21 **
+** Created on 2026-12-22 10:46:38 **
 
 ** Found 107 DRC violations **
 [silk_overlap]: Silkscreen overlap

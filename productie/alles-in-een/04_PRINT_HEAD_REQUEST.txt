@@ -1,0 +1,25 @@
+Subject: Thermal print head 12 mm, 96 dots, 203 dpi, samples and data sheet
+
+Hello,
+
+We are developing a handheld thermal transfer printer and need a small print head.
+
+Specification:
+- Print width: 12 mm, 96 dots, 203 dpi (8 dots/mm); 300 dpi is also welcome
+- Suitable for THERMAL TRANSFER with RESIN ribbon on plastic tags (PU / polyolefin, about 0.5 mm thick)
+- Head voltage: preferably 4.2 to 7.9 V
+- Logic: 3.3 V, serial data (CLK, DI, LATCH, STROBE), built-in thermistor
+- Maximum size including heat sink plate: 13 mm (along the dot line) x 8 mm x 1.8 mm. A larger head is possible, please send what you have
+- Flat cable: FPC, 0.5 mm pitch preferred
+- Print speed: 10 to 20 mm/s
+
+Please send:
+1. Data sheet with outline drawing, pinout, dot resistance and recommended energy per dot for resin ribbon
+2. Price for 5 samples, and for 100 and 1,000 pieces
+3. Minimum order quantity and lead time
+
+Shipping address: the Netherlands.
+
+Kind regards,
+[NAME]
+[COMPANY]

@@ -1,0 +1,29 @@
+Subject: Quote request, box build prototype, handheld cable label printer, 2 units
+
+Hello,
+
+Please quote 2 complete, assembled prototypes of a handheld label printer (98 x 38 x 30 mm). All files are in the attached ZIP.
+
+What we need from you, in one quotation:
+1. PCB fabrication: main board (4 layers) and sensor board (2 layers)
+2. Component sourcing and PCB assembly, turnkey
+3. 3D printed parts: 13 parts in MJF PA12 and 8 parts in SLA tough resin
+4. Purchased mechanical parts from the BOM (motor, display, shafts, springs, screws, magnets, cables)
+5. Final assembly according to 03_ASSEMBLY_INSTRUCTIONS.pdf
+6. Shipping to the Netherlands, import duties and VAT stated separately
+
+Important:
+- The thermal print head is not fixed yet. Please propose one according to 04_PRINT_HEAD_REQUEST.txt and send us the data sheet first. We will adapt the head holder (part 04) and the 16-pin connector pinout on the main board to it. Do NOT start production before we have confirmed the final files.
+- The Li-ion cell is supplied by us. Please do not ship cells.
+- There is no firmware yet. Test needed from you: 3.3 V present with a 3.7 V lab supply on the battery wires, USB-C charging starts, board is recognised over USB, and all gears turn freely by hand.
+- Please tell us if you want to change any part, and check polarity and rotation of all components before assembly.
+
+Please send with your quote:
+- Price split by PCB, components, 3D printing, mechanical parts, assembly, shipping
+- Price for 2, 10 and 100 units
+- Lead time
+- Any remarks on manufacturability
+
+Kind regards,
+[NAME]
+[COMPANY]

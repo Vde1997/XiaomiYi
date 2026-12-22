@@ -118,7 +118,7 @@ print(name, "| massavia's", n, "| vias", sum(t.Type() == pcbnew.PCB_VIA_T for t 
 
 # ---------------------------------------------------------------- productiebestanden
 ROT = [("SOT-23", 180), ("SOIC-8", 270), ("TSSOP", 270), ("HTSSOP", 270), ("CP_Elec", 180), ("USB_C_Receptacle_HRO", 180), ("ESP32", 270)]   # gangbare JLCPCB-correcties
-HAND = {"J2", "J6"} if name == "hoofdprint" else {"U2"} if name == "sensorprint" else {"J3", "J4"}
+HAND = {"J2", "J6"} if name == "hoofdprint" else set() if name == "sensorprint" else {"J3", "J4"}
 doel = f"productie/{name}"
 os.makedirs(doel + "/gerbers", exist_ok=True)
 lagen = "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts" + (",In1.Cu,In2.Cu" if cfg["layers"] == 4 else "")

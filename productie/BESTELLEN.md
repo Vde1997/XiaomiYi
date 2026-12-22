@@ -1,5 +1,7 @@
 # Bestelgids pocketprinter rev A
 
+**Zo min mogelijk zelf doen?** Gebruik `alles-in-een/`: één zip voor PCBWay (printplaten, onderdelen, 3D-delen en montage in één offerte). De rest van dit bestand is voor wie de onderdelen zelf los bestelt.
+
 Rev A is een eerste productiemodel: maakbaar en digitaal gecontroleerd, maar nog nooit gebouwd. Alle prijzen zijn ramingen (december 2026, inclusief btw waar vermeld), geen offertes.
 
 ## Wat kost het eerste prototype
@@ -47,7 +49,7 @@ Lagenvolgorde hoofdprint: F.Cu (`.gtl`), In1.Cu massa (`.g2`), In2.Cu 3,3 V en s
 
 Voor de montage: upload `hoofdprint-BOM-jlcpcb.csv` en `hoofdprint-CPL-jlcpcb.csv`.
 
-- **Onderdeelnummers:** de 33 ingevulde LCSC-nummers zijn nagezocht in openbare catalogi en projecten. Voorraad en prijs kon ik niet live bekijken; AP2112K-3.3 (C51118) stond ergens op 0. Vijf regels hebben geen nummer (L1, C14/C15, J3, J4, J5): zoek die op de tekst in de kolom MPN.
+- **Onderdeelnummers:** alle LCSC-nummers zijn ingevuld en nagezocht in openbare catalogi en projecten. Voorraad en prijs kon ik niet live bekijken; AP2112K-3.3 (C51118) stond ergens op 0. Alternatief voor C14/C15 is C275499.
 - **Controleer U5** (C14212, accubeveiliging): pin 1 en 8 = drain, 2 en 3 = source 1, 4 = gate 1, 5 = gate 2, 6 en 7 = source 2.
 - **Controleer de draaiing** van U1 tot en met U8, Q1 tot en met Q3, D3, C14, C15 en J1 in het voorbeeld van de fabrikant. Pin 1 moet bij de stip op de print liggen.
 - Zelf solderen: J2 (accudraden) en J6 (display), plus de hele sensorprint. U2 van de sensorprint zit op de onderkant.
