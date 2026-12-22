@@ -59,7 +59,7 @@ HOOFD = [
     # --- accu en beveiliging
     ("J2", "accudraden", "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm", "", pins("1:BAT+:VBAT 2:BAT-:CELL_N"), (49.4, 33.6, 180)),
     ("U4", "DW01A", SOT236, "C351410", pins("1:OD:GATE_D 2:CS:PROT_CS 3:OC:GATE_C 4:TD:- 5:VCC:PROT_V 6:GND:CELL_N"), (45.9, 28.6, 90)),
-    ("U5", "FS8205A", "Package_SO:TSSOP-8_4.4x3mm_P0.65mm", "C32254", pins("1:D:FET_D 2:S1:CELL_N 3:S1:CELL_N 4:G1:GATE_D 5:G2:GATE_C 6:S2:GND 7:S2:GND 8:D:FET_D"), (49.7, 27.75, 90)),
+    ("U5", "FS8205A", "Package_SO:TSSOP-8_4.4x3mm_P0.65mm", "C14212", pins("1:D:FET_D 2:S1:CELL_N 3:S1:CELL_N 4:G1:GATE_D 5:G2:GATE_C 6:S2:GND 7:S2:GND 8:D:FET_D"), (49.7, 27.75, 90)),
     R("R12", "100", "VBAT", "PROT_V", 42, 34), C("C7", "100n", "PROT_V", "CELL_N", 43.5, 33.6), R("R13", "1k", "PROT_CS", "GND", 43.5, 26.6),
     R("R14", "100k", "VBAT", "VBAT_SNS", 78, 25), R("R15", "100k", "VBAT_SNS", "GND", 79, 24), C("C8", "100n", "VBAT_SNS", "GND", 80, 24),
     # --- 3,3 V
