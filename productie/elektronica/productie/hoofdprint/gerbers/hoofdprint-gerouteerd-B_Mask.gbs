@@ -1,0 +1,89 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,7.0.11+dfsg-1build4*%
+%TF.CreationDate,2026-12-22T10:09:15+00:00*%
+%TF.ProjectId,hoofdprint-gerouteerd,686f6f66-6470-4726-996e-742d6765726f,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 7.0.11+dfsg-1build4) date 2026-12-22 10:09:15*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+G04 Aperture macros list*
+%AMRoundRect*
+0 Rectangle with rounded corners*
+0 $1 Rounding radius*
+0 $2 $3 $4 $5 $6 $7 $8 $9 X,Y pos of 4 corners*
+0 Add a 4 corners polygon primitive as box body*
+4,1,4,$2,$3,$4,$5,$6,$7,$8,$9,$2,$3,0*
+0 Add four circle primitives for the rounded corners*
+1,1,$1+$1,$2,$3*
+1,1,$1+$1,$4,$5*
+1,1,$1+$1,$6,$7*
+1,1,$1+$1,$8,$9*
+0 Add four rect primitives between the rounded corners*
+20,1,$1+$1,$2,$3,$4,$5,0*
+20,1,$1+$1,$4,$5,$6,$7,0*
+20,1,$1+$1,$6,$7,$8,$9,0*
+20,1,$1+$1,$8,$9,$2,$3,0*%
+G04 Aperture macros list end*
+%ADD10R,1.700000X1.700000*%
+%ADD11O,1.700000X1.700000*%
+%ADD12C,0.650000*%
+%ADD13O,1.000000X2.100000*%
+%ADD14O,1.000000X1.600000*%
+%ADD15C,2.400000*%
+%ADD16RoundRect,0.250000X0.675000X0.675000X-0.675000X0.675000X-0.675000X-0.675000X0.675000X-0.675000X0*%
+%ADD17C,1.850000*%
+%ADD18C,1.500000*%
+G04 APERTURE END LIST*
+D10*
+%TO.C,J6*%
+X46000000Y-38700000D03*
+D11*
+X46000000Y-41240000D03*
+X46000000Y-43780000D03*
+X46000000Y-46320000D03*
+%TD*%
+D12*
+%TO.C,J1*%
+X63890000Y-30300000D03*
+X58110000Y-30300000D03*
+D13*
+X65320000Y-30830000D03*
+D14*
+X65320000Y-26650000D03*
+D13*
+X56680000Y-30830000D03*
+D14*
+X56680000Y-26650000D03*
+%TD*%
+D15*
+%TO.C,H1*%
+X93400000Y-36400000D03*
+%TD*%
+D16*
+%TO.C,J2*%
+X49400000Y-26400000D03*
+D17*
+X45200000Y-26400000D03*
+%TD*%
+D18*
+%TO.C,TP4*%
+X64000000Y-51000000D03*
+%TD*%
+%TO.C,TP1*%
+X52000000Y-51000000D03*
+%TD*%
+%TO.C,TP2*%
+X56000000Y-51000000D03*
+%TD*%
+%TO.C,TP3*%
+X60000000Y-51000000D03*
+%TD*%
+%TO.C,TP5*%
+X68000000Y-51000000D03*
+%TD*%
+M02*

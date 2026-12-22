@@ -1,0 +1,4 @@
+productie/elektronica/uit/*.dsn
+productie/elektronica/uit/*.kicad_prl
+__pycache__/
+*.rpt
