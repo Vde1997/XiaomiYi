@@ -143,11 +143,11 @@ def onderschaal():
     x0, x1, y0, y1 = DOOR
     s = s.cut(ybox(x0, x1, y0, y1, -1, 3))
     s = s.cut(ybox(x1 - 0.1, x1 + 1.7, 27.0, 33.4, 0.9, 3))                 # lip van het deurtje
-    s = s.union(ybox(33.6, 36.8, YC - 3.2, YC + 3.2, 1.9, 5.2)).cut(zcyl(DOOR_SCREW, YC, 1.6, -1, 4.8))
-    s = s.cut(ybox(33.4, x0 + 0.1, YC - 3.4, YC + 3.4, -1, 0.95))
+    s = s.union(ybox(33.6, 36.8, YC - 4.8, YC + 4.8, 1.9, 7.4)).cut(zcyl(DOOR_SCREW, YC, 1.6, -1, 6.9))
     for xa in (CELL_X0 - 2.0, CELL_X0 + CELL_L + 1.3):
         rib = ybox(xa - 0.2, xa + 1.8, 22.0, 34.6, 1.9, 14.5).cut(ybox(xa + 0.4, xa + 1.2, 24.4, 33.2, 4.7, 15)).cut(ybox(xa - 1, xa + 3, 25.6, 32.0, 5.5, 15))
         s = s.union(rib)
+    s = s.cut(ybox(33.5, x0 + 0.1, YC - 3.4, YC + 3.4, -1, 2.2))
     # draagrand voor de printplaat en schroefkolom achterin
     for y0, y1 in ((WALL - 0.1, PCB_Y[0] + 1.0), (PCB_Y[1] - 1.0, W - WALL + 0.1)):
         s = s.union(ybox(37, 94, y0, y1, PCB_Z - 1.5, PCB_Z))
@@ -341,7 +341,7 @@ def accudeurtje():
     x0, x1, y0, y1 = DOOR
     s = ybox(x0 + 0.2, x1 - 0.2, y0 + 0.2, y1 - 0.2, 0, 1.9).intersect(profile(0, 0, L))
     s = s.union(ybox(x1 - 1.0, x1 + 1.5, 27.2, 33.2, 1.0, 1.9))
-    s = s.union(ybox(33.6, x0 + 0.4, YC - 3.2, YC + 3.2, 0, 0.85))
+    s = s.union(ybox(33.6, x0 + 0.4, YC - 3.2, YC + 3.2, 1.2, 2.1)).union(ybox(x0 - 0.9, x0 + 0.4, YC - 3.2, YC + 3.2, 0, 2.1))
     s = s.cut(zcyl(DOOR_SCREW, YC, 2.2, -1, 3))
     return s.cut(xcyl(YC, ZC, CELL_D + 0.4, 0, L))
 

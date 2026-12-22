@@ -42,6 +42,12 @@ onder = {(p.GetPosition().x, p.GetPosition().y): p.GetNetname() for f in bd.GetF
 for t in bd.GetTracks():                 # stompjes van meetpunten horen op de onderkant
     if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.F_Cu and any(onder.get((q.x, q.y)) == t.GetNetname() for q in (t.GetStart(), t.GetEnd())):
         t.SetLayer(pcbnew.B_Cu)
+if os.path.exists(f"uit/{name}-herstel.json"):
+    from herstel import verbind
+    b = cfg["box"]
+    for n_, van, naar in json.load(open(f"uit/{name}-herstel.json")):
+        ok = verbind(bd, n_, tuple(van), tuple(naar), (b[0], Y0 - b[3], b[2], Y0 - b[1]), [(k[0], Y0 - k[3], k[2], Y0 - k[1]) for k in cfg["keep"]])
+        print("herstel", n_, van, naar, "gelukt" if ok else "GEEN PAD")
 x0, y0, x1, y1 = cfg["box"]
 rect = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]
 full = rect(x0 + 0.35, y0 + 0.35, x1 - 0.35, y1 - 0.35)
@@ -140,10 +146,12 @@ for ref, val, lib, lcsc, _, _ in cfg["parts"]:
     if "ESP32" in lib or "USB_C" in lib or "FFC" in lib or "JST" in lib:
         mx, my = p.x, p.y
     cpl.append((ref, f"{ToMM(int(mx)):.3f}mm", f"{-ToMM(int(my)):.3f}mm", "Bottom" if f.IsFlipped() else "Top", f"{(f.GetOrientationDegrees() + corr) % 360:.0f}"))
+MPN = {"10uH 3A": "FNR5040S100MT (of gelijk 5x5x4 mm, >2 A)", "220u 10V": "RVT1A221M0605 (6,3x5,4 mm, 10 V)", "FFC 16p 0,5 mm": "Hirose FH12-16S-0.5SH(55)", "FFC 16p naar hoofdprint": "Hirose FH12-16S-0.5SH(55)", "FFC 24p 0,5 mm (donorkop)": "Hirose FH12-24S-0.5SH(55)",
+       "motor + encoder": "JST BM06B-SRSS-TB(LF)(SN)", "sensorprint": "JST BM05B-SRSS-TB(LF)(SN)", "QRE1113GR": "onsemi QRE1113GR", "SS34": "SS34 (SMA)", "TS-1187A": "XKB TS-1187A-B-A-B", "NTC 10k B3380": "NCP18XH103F03RB", "MT3608": "MT3608 (SOT23-6)"}
 with open(f"{doel}/{name}-BOM-jlcpcb.csv", "w", newline="") as fh:
-    w = csv.writer(fh); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
+    w = csv.writer(fh); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN"])
     for (v, fp, l), refs in regels.items():
-        w.writerow([v, ",".join(refs), fp, l])
+        w.writerow([v, ",".join(refs), fp, l, MPN.get(v, v)])
 with open(f"{doel}/{name}-CPL-jlcpcb.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]); w.writerows(cpl)
 print(name, "stuklijst", sum(len(r) for r in regels.values()), "onderdelen,", len(regels), "soorten")

@@ -1,0 +1,4 @@
+Comment,Designator,Footprint,LCSC Part #,MPN
+QRE1113GR,U1,OnSemi_CASE100CY,,onsemi QRE1113GR
+150,"R1,R2",R_0603_1608Metric,C22808,150
+10k,"R3,R4",R_0603_1608Metric,C25804,10k

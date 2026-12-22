@@ -31,7 +31,7 @@ def pins(txt):
 ESP = pins("""1:GND:GND 2:3V3:3V3 3:EN:EN 4:IO4:VBAT_SNS 5:IO5:HEAD_TH 6:IO6:LABEL_SNS 7:IO7:NIP_SNS 8:IO15:VBUS_SNS 9:IO16:VH_ON
  10:IO17:PWR_EN 11:IO18:VH_TRIM 12:IO8:BTN 13:IO19:USB_DM 14:IO20:USB_DP 15:IO3:SENS_LED 16:IO46:- 17:IO9:M_CLK 18:IO10:M_DI 19:IO11:M_LAT
  20:IO12:M_STB1 21:IO13:M_STB2 22:IO14:M_STB3 23:IO21:ENC_A 24:IO47:ENC_B 25:IO48:LED 26:IO45:- 27:IO0:BOOT 28:IO35:SDA 29:IO36:SCL
- 30:IO37:MOT_IN1 31:IO38:MOT_IN2 32:IO39:- 33:IO40:- 34:IO41:- 35:IO42:- 36:RXD0:- 37:TXD0:- 38:IO2:- 39:IO1:- 40:GND:GND 41:GND:GND""")
+ 30:IO37:MOT_IN1 31:IO38:MOT_IN2 32:IO39:AUX 33:IO40:- 34:IO41:- 35:IO42:- 36:RXD0:- 37:TXD0:- 38:IO2:- 39:IO1:- 40:GND:GND 41:GND:GND""")
 USB = {**{p: ("GND", "GND") for p in ("A1", "A12", "B1", "B12")}, **{p: ("VBUS", "VBUS") for p in ("A4", "A9", "B4", "B9")},
        "A5": ("CC1", "CC1"), "B5": ("CC2", "CC2"), "A6": ("D+", "USB_DP"), "B6": ("D+", "USB_DP"), "A7": ("D-", "USB_DM"), "B7": ("D-", "USB_DM"),
        "A8": ("SBU1", None), "B8": ("SBU2", None), "S1": ("SHIELD", "GND")}
@@ -80,13 +80,13 @@ HOOFD = [
     # --- printkop
     ("J3", "FFC 16p 0,5 mm", "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal", "", FFC, (40.6, 19.4, -90)),
     *[R(f"R{23 + i}", "100", a, b, 49.6 + 3 * (i // 3), 17.8) for i, (a, b) in enumerate((("M_CLK", "H_CLK"), ("M_DI", "H_DI"), ("M_LAT", "H_LAT"), ("M_STB1", "H_STB1"), ("M_STB2", "H_STB2"), ("M_STB3", "H_STB3")))],
-    R("R29", "10k", "3V3", "HEAD_TH", 85, 24), C("C17", "100n", "HEAD_TH", "GND", 85, 26), C("C18", "100n", "3V3", "GND", 45, 14.6),
+    R("R29", "10k", "AUX", "HEAD_TH", 85, 24), C("C17", "100n", "HEAD_TH", "GND", 85, 26), C("C18", "100n", "3V3", "GND", 45, 14.6),
     # --- motor
     ("U8", "DRV8833PWPR", "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias", "C50506",
      pins("1:~{SLEEP}:PWR_EN 2:AOUT1:MOT_A 3:AISEN:GND 4:AOUT2:MOT_B 5:BOUT2:MOT_B 6:BISEN:GND 7:BOUT1:MOT_A 8:~{FAULT}:- 9:BIN1:MOT_IN1 10:BIN2:MOT_IN2 11:VCP:MOT_VCP 12:VM:VBAT 13:GND:GND 14:VINT:MOT_VI 15:AIN2:MOT_IN2 16:AIN1:MOT_IN1 17:GND:GND"), (52.0, 20.95, 0)),
     C("C19", "10u", "VBAT", "GND", 57.8, 21.5), C("C20", "10n", "MOT_VCP", "VBAT", 57.8, 19.5), C("C21", "2u2", "MOT_VI", "GND", 57.4, 23.6),
-    ("J4", "motor + encoder", "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical", "", pins("1:M1:MOT_A 2:VCC:3V3 3:A:ENC_A 4:B:ENC_B 5:GND:GND 6:M2:MOT_B MP:MP:GND"), (38.6, 7.45, -90)),
-    R("R30", "10k", "3V3", "ENC_A", 43, 8), R("R31", "10k", "3V3", "ENC_B", 43, 10),
+    ("J4", "motor + encoder", "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical", "", pins("1:M1:MOT_A 2:VCC:AUX 3:A:ENC_A 4:B:ENC_B 5:GND:GND 6:M2:MOT_B MP:MP:GND"), (38.6, 7.45, -90)),
+    R("R30", "10k", "AUX", "ENC_A", 43, 8), R("R31", "10k", "AUX", "ENC_B", 43, 10),
     # --- sensorprint
     ("J5", "sensorprint", "Connector_JST:JST_SH_BM05B-SRSS-TB_1x05-1MP_P1.00mm_Vertical", "", pins("1:3V3:3V3 2:LED-:SENS_K 3:LABEL:LABEL_SNS 4:KLEM:NIP_SNS 5:GND:GND MP:MP:GND"), (38.6, 30.95, -90)),
     ("Q3", "2N7002", SOT23, "C8545", pins("1:G:SENS_LED 2:S:GND 3:D:SENS_K"), (68, 21, None)), R("R32", "100k", "SENS_LED", "GND", 73, 24),

@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,7.0.11+dfsg-1build4*%
-%TF.CreationDate,2026-12-22T10:09:11+00:00*%
+%TF.CreationDate,2026-12-22T10:12:33+00:00*%
 %TF.ProjectId,sensorprint-gerouteerd,73656e73-6f72-4707-9269-6e742d676572,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 7.0.11+dfsg-1build4) date 2026-12-22 10:09:11*
+G04 Created by KiCad (PCBNEW 7.0.11+dfsg-1build4) date 2026-12-22 10:12:33*
 %MOMM*%
 %LPD*%
 G01*
